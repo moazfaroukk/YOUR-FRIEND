@@ -60,9 +60,126 @@ input[type=time],input[type=number]{direction:ltr}
 #restBox a:first-of-type{border:2px solid #4ade80}
 #family{display:flex;flex-direction:column;gap:10px}
 .bar i{transition:none}
+
+/* ---------- شاشة البداية ---------- */
+html.sp-lock,body.sp-lock{overflow:hidden}
+#splash{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:#090e1f;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;opacity:1;transition:opacity .6s ease}
+#splash.sp-out{opacity:0;pointer-events:none;transition:opacity .45s ease .1s}
+#splash.sp-out .sp-box{opacity:0;transform:scale(1.03);transition:opacity .26s ease,transform .45s ease}
+#splash.sp-reduce.sp-out .sp-box{transform:none}
+#splash.sp-gone{display:none}
+#splash .sp-bg{position:absolute;inset:0;opacity:0;background:radial-gradient(58% 42% at 50% 38%,rgba(255,183,3,.17),transparent 68%),radial-gradient(120% 70% at 50% 108%,rgba(26,35,64,.9),transparent 72%)}
+#splash.sp-go .sp-bg{animation:spGlow 1.5s ease forwards}
+#splash .sp-box{position:relative;display:flex;flex-direction:column;align-items:center;padding:26px 20px;text-align:center;max-width:100%}
+#splash .sp-l{position:relative;display:inline-block;line-height:1.02}
+#splash .sp-t{display:inline-block}
+#splash .sp-mark{margin-bottom:.12em}
+#splash .sp-mark .sp-t{color:#ffb703;font-weight:800;font-size:clamp(2.5rem,12.6vw,5.2rem);letter-spacing:-.015em;text-shadow:0 0 30px rgba(255,183,3,.35)}
+#splash .sp-name .sp-t{color:#f4f6fb;font-weight:800;font-size:clamp(3.2rem,18.5vw,8rem);line-height:1.22;text-shadow:0 0 34px rgba(255,183,3,.12)}
+#splash .sp-tag{margin-top:1.05em;max-width:92vw;text-wrap:pretty}
+#splash .sp-tag .sp-t{color:#a9b2cc;font-size:clamp(.95rem,3.6vw,1.1rem);line-height:1.8;letter-spacing:.01em}
+#splash .rv-ltr .sp-t{clip-path:inset(-.5em 100% -.5em 0)}
+#splash .rv-rtl .sp-t{clip-path:inset(-.5em 0 -.5em 100%)}
+#splash .rv-ltr.go .sp-t{animation:spRevL var(--d,900ms) cubic-bezier(.25,.7,.3,1) both}
+#splash .rv-rtl.go .sp-t{animation:spRevR var(--d,900ms) cubic-bezier(.25,.7,.3,1) both}
+@keyframes spRevL{from{clip-path:inset(-.5em 100% -.5em 0)}to{clip-path:inset(-.5em 0 -.5em 0)}}
+@keyframes spRevR{from{clip-path:inset(-.5em 0 -.5em 100%)}to{clip-path:inset(-.5em 0 -.5em 0)}}
+#splash .sp-c{position:absolute;top:.16em;bottom:.16em;width:3px;border-radius:2px;background:#ffb703;opacity:0;transition:opacity .2s ease}
+#splash .rv-ltr .sp-c{left:0;right:auto}
+#splash .rv-rtl .sp-c{right:0;left:auto}
+#splash .typing .sp-c{opacity:1}
+#splash .rv-ltr.go .sp-c{animation:spBlink .46s linear infinite,spRideL var(--d,900ms) cubic-bezier(.25,.7,.3,1) both}
+#splash .rv-rtl.go .sp-c{animation:spBlink .46s linear infinite,spRideR var(--d,900ms) cubic-bezier(.25,.7,.3,1) both}
+@keyframes spBlink{0%,49.9%{opacity:1}50%,100%{opacity:0}}
+@keyframes spRideL{from{left:0}to{left:100%}}
+@keyframes spRideR{from{right:0}to{right:100%}}
+#splash .sp-tag .sp-t{opacity:0;transform:translateY(10px);filter:blur(6px)}
+#splash .sp-tag.go .sp-t{animation:spTag var(--d,720ms) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spTag{to{opacity:1;transform:none;filter:blur(0)}}
+#splash.sp-go .sp-name{animation:spSettle 1.5s ease 4.2s both}
+@keyframes spSettle{0%{filter:drop-shadow(0 0 0 rgba(255,183,3,0))}35%{filter:drop-shadow(0 0 24px rgba(255,183,3,.5))}100%{filter:drop-shadow(0 0 12px rgba(255,183,3,.16))}}
+@keyframes spGlow{to{opacity:1}}
+#splash.sp-reduce .sp-t{clip-path:none!important;opacity:1!important;transform:none!important;filter:none!important}
+#splash.sp-reduce .sp-c{display:none}
+#splash.sp-reduce .sp-name{animation:none}
 </style>
 </head>
 <body>
+<!-- ===== شاشة البداية ===== -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-bg"></div>
+  <div class="sp-box">
+    <p class="sp-l sp-mark rv-ltr"><span class="sp-t">Your Friend</span><i class="sp-c"></i></p>
+    <p class="sp-l sp-name rv-rtl"><span class="sp-t">صاحبك</span><i class="sp-c"></i></p>
+    <p class="sp-l sp-tag"><span class="sp-t" data-sp-tag></span></p>
+  </div>
+</div>
+<noscript><style>#splash{display:none}</style></noscript>
+<script>
+(function () {
+  var sp = document.getElementById('splash');
+  if (!sp) return;
+  var root = document.documentElement;
+  var timers = [], closed = false;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function stopTimers() { for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]); timers = []; }
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  // نفس لغة الأبلكيشن
+  var tagEl = sp.querySelector('[data-sp-tag]');
+  var lang = 'ar';
+  try { lang = (JSON.parse(localStorage.getItem('cfg') || '{}') || {}).lang || 'ar'; } catch (e) {}
+  if (tagEl) {
+    tagEl.textContent = lang === 'en'
+      ? "You can sleep. Your friend here doesn't."
+      : 'انت ممكن تنام بس صاحبك ده مبينامش';
+  }
+
+  root.classList.add('sp-lock');
+
+  function close(ms) {
+    if (closed) return;
+    closed = true;
+    stopTimers();
+    sp.classList.add('sp-out');
+    setTimeout(function () {
+      sp.classList.add('sp-gone');
+      root.classList.remove('sp-lock');
+    }, ms);
+  }
+  function type(el, dur) {
+    el.style.setProperty('--d', dur + 'ms');
+    el.classList.add('typing', 'go');
+    later(function () {
+      var c = el.querySelector('.sp-c');
+      if (c) { c.style.animation = 'none'; c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 320); }
+      el.classList.remove('typing');
+    }, dur + 60);
+  }
+
+  if (reduce) {
+    sp.classList.add('sp-reduce');
+    later(function () { close(650); }, 3000);
+  } else {
+    sp.classList.add('sp-go');
+    later(function () { type(sp.querySelector('.sp-mark'), 1400); }, 200);
+    later(function () { type(sp.querySelector('.sp-name'), 1400); }, 1500);
+    later(function () {
+      var tg = sp.querySelector('.sp-tag');
+      tg.style.setProperty('--d', '720ms');
+      tg.classList.add('go');
+    }, 2800);
+    later(function () { close(700); }, 7000);
+  }
+
+  // أي لمسة أو كيبورد تتخطى الشاشة فورًا
+  sp.addEventListener('pointerdown', function (e) { e.preventDefault(); close(320); });
+  sp.addEventListener('click', function () { close(320); });
+  document.addEventListener('keydown', function () { close(320); }, { once: true });
+})();
+</script>
+
 <button id="gear" class="gear" aria-label="settings">⚙️</button>
 
 <main id="home">
