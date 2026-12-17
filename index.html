@@ -33,38 +33,107 @@ body.alarm .muted{color:#fff}
 body.lost #state{color:#ffb703}
 @keyframes flash{50%{background:#5c0610}}
 @media (prefers-reduced-motion:reduce){body.alarm{animation:none}}
+main{padding-top:calc(72px + env(safe-area-inset-top))}
+.gear{position:fixed;top:calc(12px + env(safe-area-inset-top));inset-inline-end:14px;width:52px;height:52px;padding:0;font-size:1.5rem;z-index:5;border-radius:50%;background:#1a2340}
+label{display:block;text-align:start;font-size:.95rem}
+input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:#ffb703}
+input[type=time],input[type=number]{direction:ltr}
+.seg{display:flex;gap:8px}
+.seg button{flex:1}
+.seg button.on{background:#ffb703;color:#090e1f;font-weight:700}
+.day{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:6px;align-items:center}
+.day label{display:flex;align-items:center;gap:8px}
+.day input{margin:0;padding:8px}
+.day.off input[type=time]{opacity:.35}
+.crow{display:grid;grid-template-columns:1fr 1fr 46px;gap:6px}
+.crow input{margin:0}
+.crow button{padding:10px}
+.row{display:flex;align-items:center;gap:10px;text-align:start}
+.row span{flex:1}
+.small{padding:10px;font-size:.95rem}
+.ok{color:#4ade80;font-size:.92rem}
+.due{background:#3a2a05;border:2px solid #ffb703}
+.due b{color:#ffb703;font-size:1.2rem}
+#restBox{text-align:start}
+#restBox h2{text-align:center}
+#restBox a{display:flex;justify-content:space-between;gap:10px;text-align:start;padding:12px}
+#restBox a:first-of-type{border:2px solid #4ade80}
+#family{display:flex;flex-direction:column;gap:10px}
+.bar i{transition:none}
 </style>
 </head>
 <body>
+<button id="gear" class="gear" aria-label="settings">⚙️</button>
+
 <main id="home">
   <img src="data:image/png;base64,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" alt="" width="88" height="88">
-  <h1>صاحبك اللي ما بينامش</h1>
-  <p class="muted">ثبّت الموبايل قدامك في الهولدر، ودوس ابدأ <b>وانت واقف</b>.</p>
-  <button id="start" class="primary" disabled>بحمّل…</button>
-  <p id="status" class="muted" role="status"></p>
-  <button id="test">جرّب صوت الإنذار</button>
-  <button id="install" hidden>ثبّت على الشاشة الرئيسية</button>
-  <p id="ios" class="muted" hidden>على الآيفون: افتح في سفاري، دوس زرار المشاركة، وبعدين "إضافة إلى الشاشة الرئيسية".</p>
-  <section>
-    <h2>رسالة للأهل</h2>
-    <label>رقم واتساب<input id="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" dir="ltr"></label>
-    <p class="muted">لو الإنذار اتكرر هيظهرلك زرار يجهز الرسالة بمكانك. مفيش حاجة بتتبعت من غير ما تدوس إرسال.</p>
+  <h1 data-i="title"></h1>
+  <p class="muted" data-i="intro"></p>
+  <section id="dueBox" class="due" hidden>
+    <b data-i="due_banner"></b>
   </section>
-  <p class="warn">ده وسيلة مساعدة، مش ضمان. لو حاسس بنوم اركن في مكان آمن ونام.</p>
+  <button id="start" class="primary" disabled></button>
+  <p id="status" class="muted" role="status"></p>
+  <section id="nextBox">
+    <p id="next" class="muted"></p>
+    <button id="skip" class="small"></button>
+  </section>
+  <button id="test" data-i="test"></button>
+  <button id="install" hidden data-i="install"></button>
+  <p id="ios" class="muted" hidden data-i="ios"></p>
+  <p class="warn" data-i="warn"></p>
+</main>
+
+<main id="settings" hidden>
+  <h1 data-i="settings"></h1>
+
+  <section>
+    <h2 data-i="language"></h2>
+    <div class="seg">
+      <button data-lang="ar">العربية</button>
+      <button data-lang="en">English</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="contacts"></h2>
+    <p class="muted" data-i="contacts_note"></p>
+    <div id="contactList" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button id="addContact" class="small" data-i="add_contact"></button>
+    <label class="row"><input id="auto" type="checkbox"><span data-i="auto_send"></span></label>
+    <div id="autoBox">
+      <label><span data-i="webhook"></span><input id="webhook" type="url" dir="ltr" placeholder="https://..."></label>
+      <p class="muted" data-i="auto_note"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i="schedule"></h2>
+    <p class="muted" data-i="schedule_note"></p>
+    <div id="days" style="display:flex;flex-direction:column;gap:8px"></div>
+    <button id="applyAll" class="small" data-i="apply_all"></button>
+    <label><span data-i="lead"></span><input id="lead" type="number" min="0" max="120" inputmode="numeric"></label>
+    <button id="notifBtn" class="small"></button>
+    <p id="notifNote" class="muted"></p>
+    <button id="ics" class="small" data-i="ics"></button>
+    <p class="muted" data-i="ics_note"></p>
+  </section>
+
+  <button id="done" class="primary" data-i="done"></button>
 </main>
 
 <main id="drive" hidden>
   <video id="video" playsinline muted autoplay></video>
-  <div id="state" role="alert">بظبط على عينك…</div>
+  <div id="state" role="alert"></div>
   <div class="bar"><i id="fill"></i></div>
-  <p id="hint" class="muted">بص قدامك وعينك مفتوحة.</p>
-  <div id="actions">
-    <a id="rest" class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AD%D8%A9+%D8%B7%D8%B1%D9%8A%D9%82">أقرب استراحة</a>
-    <a id="family" class="btn" target="_blank" rel="noopener" hidden>ابعت مكانك للأهل</a>
-    <button id="stop">وقف المراقبة</button>
-  </div>
-  <p class="muted">استخدم الزراير وانت راكن بس. سيب الشاشة مفتوحة على الأبلكيشن.</p>
+  <p id="hint" class="muted"></p>
+  <section id="restBox"></section>
+  <div id="family" hidden></div>
+  <p id="autoStatus" class="ok" hidden></p>
+  <button id="stop" data-i="stop"></button>
+  <p class="muted" data-i="parked"></p>
 </main>
+
 <script type="module">
 import { FaceLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/vision_bundle.mjs';
 // منطق المراقبة: بياخد قراءة كل فريم ويقرر الحالة
@@ -109,15 +178,153 @@ function createMonitor(threshold = 0.5, cfg = CFG) {
   };
 }
 
-
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const $ = id => document.getElementById(id);
-const store = {
-  get: () => { try { return localStorage.getItem('phone') || ''; } catch { return ''; } },
-  set: v => { try { localStorage.setItem('phone', v); } catch {} },
+const pad = n => String(n).padStart(2, '0');
+
+// ---------- اللغات ----------
+const I18N = {
+  ar: {
+    title: 'صاحبك اللي ما بينامش',
+    intro: 'ثبّت الموبايل قدامك في الهولدر، ودوس ابدأ <b>وانت واقف</b>.',
+    start: 'ابدأ السواقة', loading: 'بحمّل…', retry: 'حاول تاني',
+    test: 'جرّب صوت الإنذار', install: 'ثبّت على الشاشة الرئيسية',
+    ios: 'على الآيفون: افتح في سفاري، دوس زرار المشاركة، وبعدين "إضافة إلى الشاشة الرئيسية".',
+    warn: 'ده وسيلة مساعدة، مش ضمان. لو حاسس بنوم اركن في مكان آمن ونام.',
+    load_fail: 'التحميل فشل. اتأكد إن النت شغال (محتاجه أول مرة بس).',
+    cam_fail: 'مقدرتش أفتح الكاميرا. وافق على إذن الكاميرا من إعدادات المتصفح.',
+    calibrating: 'بظبط على عينك…', calib_hint: 'بص قدامك وعينك مفتوحة.',
+    cam_stopped: 'الكاميرا وقفت', cam_stopped_hint: 'دوس وقف وابدأ تاني وانت راكن.',
+    no_eyes: 'مش شايف عينك', no_eyes_hint: 'اظبط الموبايل عشان أشوف وشك.',
+    no_eyes_hint2: 'اظبط الموبايل، أو اقلع نضارة الشمس.',
+    wake: 'اصحى!', wake_hint: 'اركن في مكان آمن أول ما تقدر.',
+    are_you_awake: 'انت صاحي؟', take_break: 'خد استراحة', awake: 'صاحي 👀',
+    repeated_hint: 'نعست أكتر من مرة. اركن وارتاح.', watching: 'المراقبة شغالة.',
+    stop: 'وقف المراقبة', parked: 'استخدم الزراير وانت راكن بس. سيب الشاشة مفتوحة على الأبلكيشن.',
+    settings: 'الإعدادات', language: 'اللغة',
+    contacts: 'جهات الاتصال للطوارئ',
+    contacts_note: 'لو نعست مرتين ورا بعض، المكان بيتبعت للأرقام دي.',
+    name: 'الاسم', phone: 'الرقم', add_contact: '+ إضافة رقم', remove: '✕',
+    auto_send: 'ابعت المكان تلقائي لما أنام مرتين',
+    webhook: 'رابط الإرسال التلقائي',
+    auto_note: 'المتصفح مش بيقدر يبعت رسالة لوحده من غير ما حد يدوس. الإرسال التلقائي الحقيقي بيحتاج رابط خدمة (Webhook) بتبعت الرسالة، وهنا بنكلمه بالمكان والأرقام. من غيره هتظهرلك زراير الإرسال بس.',
+    schedule: 'مواعيد السواقة',
+    schedule_note: 'فعّل اليوم وحدد من امتى لامتى. لو النهاية قبل البداية يبقى بتعدي نص الليل.',
+    from: 'من', to: 'إلى', apply_all: 'طبّق أول يوم مفعّل على كل الأيام',
+    lead: 'نبّهني قبل المعاد بكام دقيقة', 
+    notif_enable: 'فعّل الإشعارات', notif_on: 'الإشعارات شغالة ✓',
+    notif_denied: 'الإشعارات مقفولة. افتح إعدادات المتصفح وسمح بيها للموقع.',
+    notif_unsupported: 'المتصفح ده مش بيدعم الإشعارات.',
+    notif_note: 'هيجيلك إشعار قبل المعاد، وعند المعاد، وكل ربع ساعة لحد ما تفتح الأبلكيشن وتدوس ابدأ. الأفضل تثبّت الأبلكيشن على الشاشة الرئيسية وتسيبه شغال في الخلفية. لو المتصفح اتقفل خالص الإشعارات ممكن ماتجيش.',
+    ics: 'نزّل تذكير للتقويم (احتياطي)',
+    ics_note: 'ملف تقويم بيشتغل حتى لو الأبلكيشن مقفول: تنبيه قبل المعاد وعند المعاد وكل ربع ساعة بعده لمدة ساعتين.',
+    done: 'تمام', 
+    days: ['الأحد','الإتنين','التلات','الأربع','الخميس','الجمعة','السبت'],
+    due_banner: 'معاد سواقتك جه، دوس ابدأ السواقة 🚗',
+    next_none: 'مفيش مواعيد سواقة متحددة. حددها من الإعدادات.',
+    next_shift: 'معاد السواقة الجاي: {d} من {f} إلى {t}',
+    next_now: 'معاد سواقتك دلوقتي: من {f} إلى {t}',
+    skip_btn: 'مش هسوق النهارده',
+    skip_undo: 'رجّع معاد النهارده', skipped: 'تمام، مش هنبعتلك تنبيهات {d}. بكره معاده عادي.',
+    skip_none: 'مفيش معاد النهارده',
+    n_pre: 'معاد سواقتك بعد {m} دقيقة. افتح الأبلكيشن وافتكر تشغل المراقبة.',
+    n_now: 'معاد سواقتك جه. افتح الأبلكيشن وشغّل المراقبة.',
+    n_again: 'لسه ما فتحتش الأبلكيشن! افتحه وشغّل المراقبة قبل ما تسوق.',
+    msg: 'أنا حاسس بنوم وأنا سايق، كلمني.', msg_loc: 'مكاني:',
+    send_to: 'ابعت مكانك لـ {n}', send_sms: 'ابعت مكانك SMS للكل',
+    no_contacts: 'مفيش أرقام متسجلة. ضيفها من الإعدادات.',
+    auto_sent: 'اتبعت المكان للأهل تلقائي ✓', auto_fail: 'الإرسال التلقائي فشل. استخدم الزراير تحت.',
+    rest_title: 'أقرب استراحة', rest_gps: 'بستنى إشارة الـGPS…', rest_search: 'بدوّر على أقرب استراحة…',
+    rest_none: 'مفيش استراحات قريبة في الخريطة.', rest_err: 'مقدرتش أجيب الاستراحات (محتاج نت).',
+    rest_note: 'المسافة بالخط المستقيم تقريبًا', rest_map: 'افتح الخريطة',
+    km: 'كم', k_rest: 'استراحة', k_services: 'استراحة وخدمات', k_fuel: 'محطة بنزين', unnamed: 'بدون اسم',
+    ics_title: 'معاد سواقتك: افتح صاحبك اللي ما بينامش',
+  },
+  en: {
+    title: 'The Friend Who Never Sleeps',
+    intro: 'Mount your phone in front of you and tap start <b>while parked</b>.',
+    start: 'Start driving', loading: 'Loading…', retry: 'Try again',
+    test: 'Test the alarm sound', install: 'Add to home screen',
+    ios: 'On iPhone: open in Safari, tap Share, then "Add to Home Screen".',
+    warn: 'This is an aid, not a guarantee. If you feel sleepy, pull over somewhere safe and rest.',
+    load_fail: 'Loading failed. Check your internet (needed the first time only).',
+    cam_fail: "Couldn't open the camera. Allow camera access in your browser settings.",
+    calibrating: 'Calibrating to your eyes…', calib_hint: 'Look ahead with your eyes open.',
+    cam_stopped: 'Camera stopped', cam_stopped_hint: 'Tap stop and start again while parked.',
+    no_eyes: "Can't see your eyes", no_eyes_hint: 'Adjust the phone so I can see your face.',
+    no_eyes_hint2: 'Adjust the phone, or take off your sunglasses.',
+    wake: 'WAKE UP!', wake_hint: 'Pull over somewhere safe as soon as you can.',
+    are_you_awake: 'Are you awake?', take_break: 'Take a break', awake: 'Awake 👀',
+    repeated_hint: 'You nodded off more than once. Pull over and rest.', watching: 'Monitoring is on.',
+    stop: 'Stop monitoring', parked: 'Use the buttons only while parked. Keep the screen on this app.',
+    settings: 'Settings', language: 'Language',
+    contacts: 'Emergency contacts',
+    contacts_note: 'If you doze off twice in a row, your location is sent to these numbers.',
+    name: 'Name', phone: 'Number', add_contact: '+ Add number', remove: '✕',
+    auto_send: 'Send my location automatically after two dozes',
+    webhook: 'Auto-send link',
+    auto_note: "A browser can't send a message by itself without someone tapping. True automatic sending needs a webhook service that sends the message; the app calls it with the location and numbers. Without it you'll just get the send buttons.",
+    schedule: 'Driving schedule',
+    schedule_note: 'Turn a day on and set from when to when. If the end is earlier than the start, it runs past midnight.',
+    from: 'From', to: 'To', apply_all: 'Apply first enabled day to all days',
+    lead: 'Remind me this many minutes before',
+    notif_enable: 'Enable notifications', notif_on: 'Notifications are on ✓',
+    notif_denied: 'Notifications are blocked. Allow them for this site in browser settings.',
+    notif_unsupported: "This browser doesn't support notifications.",
+    notif_note: "You'll get a notification before the time, at the time, and every 15 minutes until you open the app and tap start. Best to install the app to your home screen and leave it running in the background. If the browser is fully closed, notifications may not arrive.",
+    ics: 'Download calendar reminder (backup)',
+    ics_note: 'A calendar file that works even when the app is closed: an alert before, at the start, and every 15 minutes for two hours.',
+    done: 'Done',
+    days: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    due_banner: "It's your driving time. Tap Start driving 🚗",
+    next_none: 'No driving times set. Add them in Settings.',
+    next_shift: 'Next drive: {d} {f} to {t}',
+    next_now: 'Your driving time is now: {f} to {t}',
+    skip_btn: "I'm not driving today",
+    skip_undo: "Restore today's reminders", skipped: "OK, no reminders for {d}. Tomorrow's schedule is unchanged.",
+    skip_none: 'No drive scheduled today',
+    n_pre: 'Your driving time starts in {m} minutes. Open the app and start monitoring.',
+    n_now: "It's your driving time. Open the app and start monitoring.",
+    n_again: "You haven't opened the app yet! Open it and start monitoring before you drive.",
+    msg: "I'm feeling sleepy while driving, please call me.", msg_loc: 'My location:',
+    send_to: 'Send location to {n}', send_sms: 'Send location by SMS to all',
+    no_contacts: 'No contacts saved. Add them in Settings.',
+    auto_sent: 'Location sent to your contacts automatically ✓', auto_fail: 'Automatic sending failed. Use the buttons below.',
+    rest_title: 'Nearest rest stop', rest_gps: 'Waiting for GPS…', rest_search: 'Looking for the nearest rest stop…',
+    rest_none: 'No rest stops nearby on the map.', rest_err: "Couldn't load rest stops (needs internet).",
+    rest_note: 'Distance is approximate, straight-line', rest_map: 'Open map',
+    km: 'km', k_rest: 'Rest area', k_services: 'Services', k_fuel: 'Gas station', unnamed: 'Unnamed',
+    ics_title: 'Driving time: open The Friend Who Never Sleeps',
+  },
 };
 
-let landmarker, stream, audio, wake, geo, pos, session = 0;
+// ---------- الإعدادات ----------
+const store = {
+  get: () => { try { return localStorage.getItem('phone') || ''; } catch { return ''; } },
+};
+const DEF = {
+  lang: 'ar', contacts: [], lead: 10, auto: false, webhook: '', skip: '',
+  schedule: Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map(d => [d, { on: false, from: '18:00', to: '00:00' }])),
+};
+function loadCfg() {
+  let c = {};
+  try { c = JSON.parse(localStorage.getItem('cfg') || '{}'); } catch {}
+  const m = { ...DEF, ...c, schedule: { ...DEF.schedule, ...(c.schedule || {}) } };
+  if (!c.contacts) { const old = store.get(); m.contacts = old ? [{ name: '', phone: old }] : []; }
+  return m;
+}
+let cfg = loadCfg();
+const saveCfg = () => { try { localStorage.setItem('cfg', JSON.stringify(cfg)); } catch {} };
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+function t(key, vars) {
+  let s = I18N[cfg.lang]?.[key] ?? I18N.ar[key] ?? key;
+  if (vars && typeof s === 'string') for (const k in vars) s = s.replaceAll('{' + k + '}', vars[k]);
+  return s;
+}
+
+let landmarker, stream, audio, wake, geo, pos, session = 0, ready = false, failed = false, statusKey = '', repeatedNow = false;
 
 // ---------- الصوت ----------
 function unlockAudio() {
@@ -146,6 +353,10 @@ async function modelBytes() {
   }
   return new Uint8Array(await res.arrayBuffer());
 }
+function setStatus(key) { statusKey = key; $('status').textContent = key ? t(key) : ''; }
+function startLabel() {
+  $('start').textContent = ready ? t('start') : failed ? t('retry') : t('loading');
+}
 async function load() {
   try {
     const files = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.4.0/wasm');
@@ -155,25 +366,134 @@ async function load() {
       runningMode: 'VIDEO', numFaces: 1, outputFaceBlendshapes: true,
     });
     landmarker = await make('GPU').catch(() => make('CPU'));
-    $('start').textContent = 'ابدأ السواقة';
-    $('start').disabled = false;
-    $('status').textContent = '';
+    ready = true; failed = false;
+    $('start').disabled = false; setStatus('');
   } catch (e) {
     console.error(e);
-    $('start').textContent = 'حاول تاني';
-    $('start').disabled = false;
-    $('status').textContent = 'التحميل فشل. اتأكد إن النت شغال (محتاجه أول مرة بس).';
+    ready = false; failed = true;
+    $('start').disabled = false; setStatus('load_fail');
   }
+  startLabel();
 }
 
-// ---------- الأهل ----------
-function familyLink() {
-  let n = store.get().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
-  if (!n) return null;
+// ---------- جهات الاتصال والمكان ----------
+function digits(n) {
+  n = String(n).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+  if (!n) return '';
   if (n.startsWith('00')) n = n.slice(2);
   else if (n.startsWith('0')) n = '2' + n;
-  const where = pos ? ` مكاني: https://maps.google.com/?q=${pos.latitude},${pos.longitude}` : '';
-  return `https://wa.me/${n}?text=${encodeURIComponent('أنا حاسس بنوم وأنا سايق، كلمني.' + where)}`;
+  return n;
+}
+function validContacts() {
+  return cfg.contacts.map(c => ({ name: (c.name || '').trim(), num: digits(c.phone) })).filter(c => c.num);
+}
+function buildMessage() {
+  const where = pos ? ` ${t('msg_loc')} https://maps.google.com/?q=${pos.latitude},${pos.longitude}` : '';
+  return t('msg') + where;
+}
+function renderFamily() {
+  const box = $('family');
+  const list = validContacts();
+  if (!repeatedNow) { box.hidden = true; return; }
+  const sig = list.map(c => c.num).join(',') + '|' + (pos ? pos.latitude.toFixed(4) + pos.longitude.toFixed(4) : '') + cfg.lang;
+  box.hidden = false;
+  if (box.dataset.sig === sig) return;
+  box.dataset.sig = sig;
+  box.replaceChildren();
+  if (!list.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = t('no_contacts'); box.append(p); return; }
+  const msg = buildMessage();
+  for (const c of list) {
+    const a = document.createElement('a');
+    a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = `https://wa.me/${c.num}?text=${encodeURIComponent(msg)}`;
+    a.textContent = t('send_to', { n: c.name || '+' + c.num });
+    box.append(a);
+  }
+  const sms = document.createElement('a');
+  sms.className = 'btn';
+  sms.href = `sms:${list.map(c => '+' + c.num).join(',')}?&body=${encodeURIComponent(msg)}`;
+  sms.textContent = t('send_sms');
+  box.append(sms);
+}
+let lastAuto = -1e12;
+function autoMsg(text) { $('autoStatus').textContent = text; $('autoStatus').hidden = !text; }
+async function autoSend(now) {
+  if (!cfg.auto || !cfg.webhook || now - lastAuto < CFG.repeatWindowMs) return;
+  lastAuto = now;
+  const payload = {
+    message: buildMessage(),
+    lat: pos?.latitude ?? null, lng: pos?.longitude ?? null,
+    contacts: validContacts().map(c => ({ name: c.name, phone: '+' + c.num })),
+    time: new Date().toISOString(),
+  };
+  try {
+    await fetch(cfg.webhook, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+    autoMsg(t('auto_sent'));
+  } catch { autoMsg(t('auto_fail')); lastAuto = -1e12; }
+}
+
+// ---------- أقرب استراحة ----------
+const rest = { items: [], at: 0, from: null, busy: false, err: false, sig: '' };
+const hav = (a, b, c, d) => {
+  const r = x => x * Math.PI / 180, R = 6371, dl = r(c - a), dn = r(d - b);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(dn / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+};
+async function findRest() {
+  if (!pos || rest.busy) return;
+  const moved = rest.from ? hav(rest.from.lat, rest.from.lon, pos.latitude, pos.longitude) : Infinity;
+  if (Date.now() - rest.at < 300000 && moved < 3) return;
+  rest.busy = true;
+  const { latitude: la, longitude: lo } = pos;
+  const q = `[out:json][timeout:15];(nwr(around:30000,${la},${lo})["highway"~"^(rest_area|services)$"];nwr(around:30000,${la},${lo})["amenity"="fuel"];);out center tags 80;`;
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const res = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(q), signal: ctl.signal });
+    if (!res.ok) throw new Error(res.status);
+    const j = await res.json();
+    rest.items = (j.elements || []).map(e => {
+      const tg = e.tags || {};
+      const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
+      if (lat == null) return null;
+      const kind = tg.highway === 'services' ? 'k_services' : tg.highway === 'rest_area' ? 'k_rest' : 'k_fuel';
+      return { lat, lon, kind, name: tg['name:ar'] || tg.name || tg.brand || '' };
+    }).filter(Boolean);
+    rest.err = false; rest.at = Date.now(); rest.from = { lat: la, lon: lo };
+  } catch {
+    rest.err = true; rest.at = Date.now() - 240000; // يحاول تاني بعد دقيقة
+  } finally { clearTimeout(to); rest.busy = false; }
+}
+function renderRest() {
+  const box = $('restBox');
+  const h = document.createElement('h2'); h.textContent = t('rest_title');
+  const fallback = () => {
+    const a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
+    a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.lang === 'ar' ? 'استراحة طريق' : 'rest area');
+    a.textContent = t('rest_map'); return a;
+  };
+  const note = text => { const p = document.createElement('p'); p.className = 'muted'; p.style.textAlign = 'center'; p.textContent = text; return p; };
+  let key, nodes;
+  if (!pos) { key = 'gps' + cfg.lang; nodes = [note(t('rest_gps'))]; }
+  else if (!rest.items.length) {
+    const m = rest.err ? 'rest_err' : rest.busy || !rest.from ? 'rest_search' : 'rest_none';
+    key = m + cfg.lang; nodes = [note(t(m)), fallback()];
+  } else {
+    const top = rest.items
+      .map(i => ({ ...i, km: hav(pos.latitude, pos.longitude, i.lat, i.lon) }))
+      .sort((a, b) => a.km - b.km).slice(0, 3);
+    key = top.map(i => i.lat + i.name + i.km.toFixed(1)).join('|') + cfg.lang;
+    nodes = top.map(i => {
+      const a = document.createElement('a'); a.className = 'btn'; a.target = '_blank'; a.rel = 'noopener';
+      a.href = `https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}&travelmode=driving`;
+      const l = document.createElement('span'); l.textContent = `${i.name || t('unnamed')} · ${t(i.kind)}`;
+      const r = document.createElement('b'); r.textContent = `${i.km.toFixed(1)} ${t('km')}`; r.style.whiteSpace = 'nowrap';
+      a.append(l, r); return a;
+    });
+    nodes.push(note(t('rest_note')));
+  }
+  if (rest.sig === key) return;
+  rest.sig = key;
+  box.replaceChildren(h, ...nodes);
 }
 
 // ---------- المراقبة ----------
@@ -186,22 +506,32 @@ async function keepAwake() {
   try { wake = await navigator.wakeLock?.request('screen'); } catch {}
 }
 async function start() {
-  if (!landmarker) { $('start').disabled = true; $('start').textContent = 'بحمّل…'; return load(); }
+  if (!landmarker) { $('start').disabled = true; $('start').textContent = t('loading'); return load(); }
   unlockAudio();
   const id = ++session;
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
   } catch {
-    $('status').textContent = 'مقدرتش أفتح الكاميرا. وافق على إذن الكاميرا من إعدادات المتصفح.';
+    setStatus('cam_fail');
     return;
   }
   const video = $('video');
   video.srcObject = stream;
   await video.play();
-  $('home').hidden = true; $('drive').hidden = false; $('family').hidden = true;
-  show('', 'بظبط على عينك…', 'بص قدامك وعينك مفتوحة.');
+  const shift = currentShift(Date.now());
+  if (shift) lsSet('driven', shift.key);
+  $('home').hidden = true; $('drive').hidden = false; $('gear').hidden = true;
+  repeatedNow = false; $('family').hidden = true; $('family').dataset.sig = ''; autoMsg('');
+  rest.sig = ''; renderRest();
+  $('fill').style.width = '0'; $('fill').style.background = 'hsl(120 85% 45%)';
+  show('', t('calibrating'), t('calib_hint'));
   keepAwake();
   geo = navigator.geolocation?.watchPosition(p => pos = p.coords, () => {}, { enableHighAccuracy: true });
+
+  const aux = setInterval(() => {
+    if (id !== session) return clearInterval(aux);
+    findRest().then(renderRest); renderRest(); renderFamily();
+  }, 1000);
 
   const samples = [], began = performance.now();
   let monitor, last = -1, lastFrame = began, lastSound = 0, checkAt = began + 15 * 60000, banner = 0;
@@ -211,7 +541,7 @@ async function start() {
     const now = performance.now();
     if (video.currentTime === last) {
       if (now - lastFrame > 2000 && now - lastSound > 3000) {
-        show('lost', 'الكاميرا وقفت', 'دوس وقف وابدأ تاني وانت راكن.'); soft(); lastSound = now;
+        show('lost', t('cam_stopped'), t('cam_stopped_hint')); soft(); lastSound = now;
       }
       return;
     }
@@ -224,25 +554,27 @@ async function start() {
       if (score !== null) samples.push(score);
       if (now - began > 3000 && samples.length >= 10) {
         monitor = createMonitor(thresholdFrom(samples)); soft();
-      } else if (now - began > 3000) show('lost', 'مش شايف عينك', 'اظبط الموبايل عشان أشوف وشك.');
+      } else if (now - began > 3000) show('lost', t('no_eyes'), t('no_eyes_hint'));
       return;
     }
     const r = monitor.update(score, now);
-    $('fill').style.width = Math.min(100, r.closedMs / 20) + '%';
+    // المؤشر: بيتملي من الأخضر للأحمر لحد الثانيتين
+    const p = Math.min(1, r.closedMs / CFG.alarmMs);
+    $('fill').style.width = (p * 100) + '%';
+    $('fill').style.background = `hsl(${Math.round(120 * (1 - p))} 85% 45%)`;
+    repeatedNow = r.repeated;
+    if (r.started && r.repeated) autoSend(now);
     if (r.state === 'alarm') {
-      show('alarm', 'اصحى!', 'اركن في مكان آمن أول ما تقدر.');
+      show('alarm', t('wake'), t('wake_hint'));
       if (now - lastSound > 500) { siren(); lastSound = now; }
     } else if (r.state === 'lost') {
-      show('lost', 'مش شايف عينك', 'اظبط الموبايل، أو اقلع نضارة الشمس.');
+      show('lost', t('no_eyes'), t('no_eyes_hint2'));
       if (now - lastSound > 3000) { soft(); lastSound = now; }
     } else {
       if (now >= checkAt) { checkAt = now + 15 * 60000; banner = now + 5000; soft(); }
-      show('', now < banner ? 'انت صاحي؟' : r.count ? 'خد استراحة' : 'صاحي 👀',
-        r.repeated ? 'نعست أكتر من مرة. اركن وارتاح.' : 'المراقبة شغالة.');
+      show('', now < banner ? t('are_you_awake') : r.count ? t('take_break') : t('awake'),
+        r.repeated ? t('repeated_hint') : t('watching'));
     }
-    const link = r.repeated && familyLink();
-    $('family').hidden = !link;
-    if (link && $('family').href !== link) $('family').href = link;
   }, 100);
 }
 function stop() {
@@ -250,17 +582,205 @@ function stop() {
   stream?.getTracks().forEach(t => t.stop());
   if (geo !== undefined) navigator.geolocation.clearWatch(geo);
   wake?.release().catch(() => {});
-  wake = null; pos = null;
+  wake = null; pos = null; repeatedNow = false;
   document.body.className = '';
-  $('drive').hidden = true; $('home').hidden = false;
+  $('drive').hidden = true; $('home').hidden = false; $('gear').hidden = false;
+  renderHome();
 }
 
+// ---------- مواعيد السواقة ----------
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+function shiftFor(day) {
+  const s = cfg.schedule[day.getDay()];
+  if (!s?.on || !s.from || !s.to) return null;
+  const [fh, fm] = s.from.split(':').map(Number), [th, tm] = s.to.split(':').map(Number);
+  const start = new Date(day.getFullYear(), day.getMonth(), day.getDate(), fh, fm);
+  const end = new Date(day.getFullYear(), day.getMonth(), day.getDate(), th, tm);
+  if (end <= start) end.setDate(end.getDate() + 1);
+  return { start: start.getTime(), end: end.getTime(), key: dkey(day), day: s, date: day };
+}
+const midnight = ms => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); };
+function currentShift(now) {
+  const t0 = midnight(now);
+  for (const off of [1, 0, -1]) {
+    const day = new Date(t0); day.setDate(day.getDate() + off);
+    const sh = shiftFor(day);
+    if (sh && now >= sh.start - cfg.lead * 60000 && now < sh.end) return sh;
+  }
+  return null;
+}
+const skipped = sh => !!sh && cfg.skip === sh.key;
+function nextShift(now) {
+  const t0 = midnight(now);
+  for (let off = 0; off < 8; off++) {
+    const day = new Date(t0); day.setDate(day.getDate() + off);
+    const sh = shiftFor(day);
+    if (sh && sh.end > now && !skipped(sh)) return sh;
+  }
+  return null;
+}
+const hhmm = ms => { const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const dayName = d => t('days')[d.getDay()];
+
+function renderHome() {
+  const now = Date.now();
+  const cur = currentShift(now);
+  const target = cur || shiftFor(midnight(now));
+  const due = cur && now >= cur.start && !skipped(cur) && lsGet('driven') !== cur.key;
+  $('dueBox').hidden = !due;
+
+  const nx = nextShift(now);
+  let text = t('next_none');
+  if (nx) text = nx.start <= now ? t('next_now', { f: hhmm(nx.start), t: hhmm(nx.end) })
+    : t('next_shift', { d: dayName(nx.date), f: hhmm(nx.start), t: hhmm(nx.end) });
+  if (skipped(target)) text = t('skipped', { d: dayName(target.date) });
+  $('next').textContent = text;
+  const sk = $('skip');
+  sk.disabled = !target;
+  sk.textContent = !target ? t('skip_none') : skipped(target) ? t('skip_undo') : t('skip_btn');
+}
+$('skip').onclick = () => {
+  const now = Date.now();
+  const target = currentShift(now) || shiftFor(midnight(now));
+  if (!target) return;
+  cfg.skip = skipped(target) ? '' : target.key;
+  saveCfg(); renderHome();
+};
+
+// ---------- الإشعارات ----------
+async function notify(title, body) {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+  const icon = document.querySelector('link[rel=apple-touch-icon]')?.href;
+  const opts = { body, icon, tag: 'drive-reminder', renotify: true, requireInteraction: true, vibrate: [200, 100, 200] };
+  try {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    if (reg) { await reg.showNotification(title, opts); return true; }
+  } catch {}
+  try { new Notification(title, opts); return true; } catch {}
+  return false;
+}
+function reminderTick() {
+  if (!$('drive').hidden) return;
+  renderHome();
+  const now = Date.now(), sh = currentShift(now);
+  if (!sh || skipped(sh) || lsGet('driven') === sh.key) return;
+  let f; try { f = JSON.parse(lsGet('fired') || '{}'); } catch { f = {}; }
+  if (f.key !== sh.key) f = { key: sh.key, pre: false, idx: -1 };
+  let msg = null;
+  if (now >= sh.start) {
+    const idx = Math.floor((now - sh.start) / 900000);
+    if (idx > f.idx) { f.idx = idx; msg = idx === 0 ? t('n_now') : t('n_again'); }
+  } else if (!f.pre) { f.pre = true; msg = t('n_pre', { m: cfg.lead }); }
+  if (msg) { lsSet('fired', JSON.stringify(f)); notify(t('title'), msg); }
+}
+function renderNotif() {
+  const b = $('notifBtn'), n = $('notifNote');
+  if (!('Notification' in window)) { b.hidden = true; n.textContent = t('notif_unsupported'); return; }
+  b.hidden = Notification.permission === 'granted';
+  b.textContent = t('notif_enable');
+  n.textContent = Notification.permission === 'granted' ? t('notif_on') + ' — ' + t('notif_note')
+    : Notification.permission === 'denied' ? t('notif_denied') : t('notif_note');
+}
+$('notifBtn').onclick = async () => { try { await Notification.requestPermission(); } catch {} renderNotif(); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+// ---------- تقويم احتياطي ----------
+$('ics').onclick = () => {
+  const by = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//sahbak//EN', 'CALSCALE:GREGORIAN'];
+  for (let d = 0; d < 7; d++) {
+    const s = cfg.schedule[d]; if (!s.on) continue;
+    const base = new Date(); base.setDate(base.getDate() + ((d - base.getDay() + 7) % 7));
+    const [fh, fm] = s.from.split(':').map(Number), [th, tm] = s.to.split(':').map(Number);
+    let mins = (th * 60 + tm) - (fh * 60 + fm); if (mins <= 0) mins += 1440;
+    L.push('BEGIN:VEVENT', `UID:sahbak-${d}@local`, `DTSTAMP:${stamp}`,
+      `DTSTART:${base.getFullYear()}${pad(base.getMonth() + 1)}${pad(base.getDate())}T${pad(fh)}${pad(fm)}00`,
+      `DURATION:PT${mins}M`, `RRULE:FREQ=WEEKLY;BYDAY=${by[d]}`, `SUMMARY:${t('ics_title')}`);
+    const offs = []; if (cfg.lead > 0) offs.push(-cfg.lead);
+    for (let m = 0; m <= 120 && m < mins; m += 15) offs.push(m);
+    for (const o of offs) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${t('ics_title')}`,
+      `TRIGGER;RELATED=START:${o < 0 ? '-' : ''}PT${Math.abs(o)}M`, 'END:VALARM');
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }));
+  a.download = 'driving-reminders.ics'; document.body.append(a); a.click(); a.remove();
+};
+
+// ---------- شاشة الإعدادات ----------
+function renderContacts() {
+  const box = $('contactList'); box.replaceChildren();
+  cfg.contacts.forEach((c, i) => {
+    const row = document.createElement('div'); row.className = 'crow';
+    const n = document.createElement('input'); n.placeholder = t('name'); n.value = c.name || '';
+    n.oninput = () => { c.name = n.value; saveCfg(); };
+    const p = document.createElement('input'); p.type = 'tel'; p.inputMode = 'tel'; p.dir = 'ltr'; p.placeholder = '01xxxxxxxxx'; p.value = c.phone || '';
+    p.oninput = () => { c.phone = p.value; saveCfg(); };
+    const x = document.createElement('button'); x.textContent = t('remove');
+    x.onclick = () => { cfg.contacts.splice(i, 1); saveCfg(); renderContacts(); };
+    row.append(n, p, x); box.append(row);
+  });
+}
+$('addContact').onclick = () => { cfg.contacts.push({ name: '', phone: '' }); saveCfg(); renderContacts(); box_focus(); };
+const box_focus = () => { const l = $('contactList').querySelectorAll('input'); l[l.length - 2]?.focus(); };
+function renderAuto() { $('autoBox').hidden = !cfg.auto; }
+$('auto').onchange = e => { cfg.auto = e.target.checked; saveCfg(); renderAuto(); };
+$('webhook').oninput = e => { cfg.webhook = e.target.value.trim(); saveCfg(); };
+$('lead').oninput = e => { cfg.lead = Math.max(0, Math.min(120, parseInt(e.target.value, 10) || 0)); saveCfg(); };
+
+function renderDays() {
+  const box = $('days'); box.replaceChildren();
+  for (const d of [6, 0, 1, 2, 3, 4, 5]) { // السبت الأول
+    const s = cfg.schedule[d];
+    const row = document.createElement('div'); row.className = 'day' + (s.on ? '' : ' off');
+    const lab = document.createElement('label');
+    const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = s.on;
+    const nm = document.createElement('span'); nm.textContent = t('days')[d];
+    lab.append(cb, nm);
+    const f = document.createElement('input'); f.type = 'time'; f.value = s.from; f.setAttribute('aria-label', t('from'));
+    const to = document.createElement('input'); to.type = 'time'; to.value = s.to; to.setAttribute('aria-label', t('to'));
+    cb.onchange = () => { s.on = cb.checked; row.classList.toggle('off', !s.on); saveCfg(); };
+    f.onchange = () => { s.from = f.value || '18:00'; saveCfg(); };
+    to.onchange = () => { s.to = to.value || '00:00'; saveCfg(); };
+    row.append(lab, f, to); box.append(row);
+  }
+}
+$('applyAll').onclick = () => {
+  const src = Object.values(cfg.schedule).find(s => s.on); if (!src) return;
+  for (const d in cfg.schedule) cfg.schedule[d] = { on: true, from: src.from, to: src.to };
+  saveCfg(); renderDays();
+};
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { cfg.lang = b.dataset.lang; saveCfg(); applyLang(); });
+
+function applyLang() {
+  const rtl = cfg.lang === 'ar';
+  document.documentElement.lang = rtl ? 'ar-EG' : 'en';
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.title = t('title');
+  document.querySelectorAll('[data-i]').forEach(el => el.innerHTML = t(el.dataset.i));
+  document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('on', b.dataset.lang === cfg.lang));
+  $('gear').setAttribute('aria-label', t('settings'));
+  $('auto').checked = cfg.auto; $('webhook').value = cfg.webhook; $('lead').value = cfg.lead;
+  setStatus(statusKey); startLabel(); renderContacts(); renderDays(); renderAuto(); renderNotif(); renderHome();
+  rest.sig = ''; $('family').dataset.sig = '';
+}
+
+function openSettings(on) {
+  $('settings').hidden = !on; $('home').hidden = on;
+  $('gear').textContent = on ? '✕' : '⚙️';
+  if (on) { renderNotif(); scrollTo(0, 0); } else renderHome();
+}
+$('gear').onclick = () => openSettings($('settings').hidden);
+$('done').onclick = () => openSettings(false);
+
+// ---------- ربط الأزرار ----------
 $('start').onclick = start;
 $('stop').onclick = stop;
 $('test').onclick = () => { unlockAudio(); siren(); setTimeout(siren, 500); };
-$('phone').value = store.get();
-$('phone').oninput = e => store.set(e.target.value);
 document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') reminderTick();
   if ($('drive').hidden) return;
   if (document.visibilityState === 'visible') { keepAwake(); audio?.resume(); $('video').play().catch(() => {}); }
 });
@@ -270,7 +790,13 @@ let prompt;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; $('install').hidden = false; });
 $('install').onclick = async () => { await prompt.prompt(); $('install').hidden = true; };
 $('ios').hidden = !(/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone);
+
+applyLang();
+setStatus('');
+$('start').disabled = true;
 load();
+setInterval(reminderTick, 15000);
+reminderTick();
 </script>
 </body>
 </html>
